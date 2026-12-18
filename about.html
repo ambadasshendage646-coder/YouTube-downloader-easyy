@@ -1,44 +1,210 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About Us - YouTube Downloader Easy</title>
-<style>
-body {
-  margin: 0;
-  padding: 30px 20px;
-  font-family: Arial, sans-serif;
-  background: #101827;
-  color: white;
-  text-align: center;
-}
-.container {
-  max-width: 650px;
-  margin: 50px auto;
-  padding: 30px;
-  background: #1e293b;
-  border-radius: 18px;
-}
-h1 { color: #ff3333; }
-p { color: #cbd5e1; line-height: 1.8; }
-a { color: #60a5fa; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <style>
+        /* Basic Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9fafb;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(135deg, #2563eb, #1e40af);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .about-hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .about-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        /* Story Section */
+        .story-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .story-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .story-text h2 {
+            font-size: 2rem;
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        .story-text p {
+            margin-bottom: 15px;
+            color: #555;
+        }
+
+        .story-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+
+        .story-image img {
+            max-width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        /* Values / Features Cards */
+        .values-section {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .values-section h2 {
+            font-size: 2rem;
+            color: #1e3a8a;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Call to Action Button */
+        .cta-section {
+            text-align: center;
+            margin-top: 60px;
+            padding: 40px 20px;
+            background: #eff6ff;
+            border-radius: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background-color: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #1e40af;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .about-hero h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="container">
-  <h1>About Us</h1>
 
-  <p>Welcome to YouTube Downloader Easy!</p>
+    <!-- Hero Banner -->
+    <section class="about-hero">
+        <h1>About Us</h1>
+        <p>Hum aapke liye best quality products aur services laane ke liye committed hain. Hamara maksad hai aapki life ko aasaan aur behtar banana.</p>
+    </section>
 
-  <p>Our goal is to provide a simple and easy-to-use website for opening direct media links.</p>
+    <div class="container">
+        <!-- Our Story -->
+        <section class="story-section">
+            <div class="story-text">
+                <h2>Hamari Kahani</h2>
+                <p>Humne apni shuruaat ek chhote se idea ke sath ki thi—logo tak bharosemand aur affordable solutions pahunchana. Aaj, hamari mehnat aur aapke bharose ki wajah se hum ek growing community ban chuke hain.</p>
+                <p>Hamari team har roz naye tarike dhoondhti hai jisse aapko sabse achha experience mil sake. Quality aur customer satisfaction hamari sabse badi priority hai.</p>
+            </div>
+            <div class="story-image">
+                <!-- Yahan apni image ka URL daalein -->
+                <img src="https://via.placeholder.com/500x350/e2e8f0/1e3a8a?text=Your+Team+or+Brand+Image" alt="Hamari Team">
+            </div>
+        </section>
 
-  <p>This website supports authorized direct media links. Please use only content that you own or have permission to download.</p>
+        <!-- Why Choose Us / Values -->
+        <section class="values-section">
+            <h2>Kyun Chunein Humein?</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>🚀 Best Quality</h3>
+                    <p>Hum kabhi bhi quality se samjhauta nahi karte. Har kaam ko perfection ke sath kiya jata hai.</p>
+                </div>
+                <div class="card">
+                    <h3>🤝 Trusted Service</h3>
+                    <p>Hazaaron khush customers ka bharosa hamari sabse badi taqat hai.</p>
+                </div>
+                <div class="card">
+                    <h3>💡 24/7 Support</h3>
+                    <p>Kisi bhi sawaal ya madad ke liye hamari team hamesha aapke sath hai.</p>
+                </div>
+            </div>
+        </section>
 
-  <p>We do not provide YouTube video downloading services.</p>
+        <!-- Call to Action -->
+        <section class="cta-section">
+            <h2>Humse Judna Chahte Hain?</h2>
+            <p>Agar aapke paas koi sawaal hai ya hamare sath kaam karna chahte hain, toh abhi sampark karein.</p>
+            <a href="contact.html" class="btn">Contact Us</a>
+        </section>
+    </div>
 
-  <p><a href="index.html">Back to Home</a></p>
-</div>
 </body>
 </html>
