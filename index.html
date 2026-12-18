@@ -2,51 +2,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>YouTube Downloader Easy</title>
-  <style>
-    body {
-      background: #111827;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 50px 15px;
-    }
-
-    h1 {
-      color: #ff3333;
-    }
-
-    input {
-      padding: 15px;
-      width: 90%;
-      max-width: 400px;
-      border-radius: 8px;
-      border: none;
-    }
-
-    button {
-      padding: 14px 25px;
-      background: #ff3333;
-      color: white;
-      border: none;
-      border-radius: 8px;
-      margin-top: 15px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Downloader Easy</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #101827;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+.container {
+  max-width: 500px;
+  margin: 70px auto;
+  padding: 30px 20px;
+  background: #1e293b;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px #0005;
+}
+h1 { color: #ff3333; font-size: 32px; }
+p { color: #cbd5e1; line-height: 1.6; }
+input {
+  width: 100%;
+  padding: 16px;
+  margin: 20px 0;
+  border: 0;
+  border-radius: 10px;
+  font-size: 16px;
+}
+button {
+  background: #ff3333;
+  color: white;
+  padding: 15px 30px;
+  border: 0;
+  border-radius: 10px;
+  font-size: 17px;
+  cursor: pointer;
+}
+button:hover { background: #dc2626; }
+#message { margin-top: 20px; }
+footer { color: #94a3b8; margin-top: 40px; font-size: 13px; }
+</style>
 </head>
 <body>
 
+<div class="container">
   <h1>YouTube Downloader Easy</h1>
-
   <p>Welcome to our website!</p>
+  <p>Paste a direct MP4 or MP3 media link below.</p>
 
-  <input type="text" placeholder="Paste your video link">
+  <input id="videoLink" type="url"
+  placeholder="Paste your media link here">
 
   <br>
+  <button onclick="getVideo()">Get Video</button>
 
-  <button>Get Video</button>
+  <div id="message"></div>
+</div>
+
+<footer>
+  Only download media you own or have permission to download.
+  <br>© 2026 YouTube Downloader Easy
+</footer>
+
+<script>
+function getVideo() {
+  const link = document.getElementById("videoLink").value.trim();
+  const message = document.getElementById("message");
+
+  if (!link) {
+    message.textContent = "Please paste a media link.";
+    return;
+  }
+
+  try {
+    const url = new URL(link);
+
+    if (url.protocol !== "https:" && url.protocol !== "http:") {
+      throw new Error();
+    }
+
+    if (/youtube\.com|youtu\.be/i.test(url.hostname)) {
+      message.textContent =
+      "YouTube links are not supported. Use an authorized direct media link.";
+      return;
+    }
+
+    if (!/\.(mp4|mp3|webm|m4a)(\?|$)/i.test(url.href)) {
+      message.textContent =
+      "Please enter a direct MP4, MP3, WebM or M4A link.";
+      return;
+    }
+
+    message.innerHTML =
+    '<a href="' + url.href.replace(/&/g, '&amp;').replace(/"/g, '&quot;') +
+    '" target="_blank" rel="noopener" style="color:#60a5fa">Open media link</a>';
+
+  } catch (error) {
+    message.textContent = "Please enter a valid media URL.";
+  }
+}
+</script>
 
 </body>
 </html>
